@@ -1,0 +1,951 @@
+/* ===============================
+   DESIGN SYSTEM — SWISS / EDITORIAL
+================================ */
+
+:root {
+    --paper: #f4f4f2;
+    --ink: #0a0a0a;
+    --muted: #6b6b6b;
+    --accent: #0e1cff;
+    --grid: rgba(0, 0, 0, 0.06);
+
+    --frame: 3px;
+    --gap: 32px;
+}
+
+/* ===============================
+   RESET
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #0e1cff;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+}
+
+/* ===============================
+   FRAME
+================================ */
+
+.frame {
+    min-height: 100vh;
+    background: var(--paper);
+    border: var(--frame) solid var(--ink);
+    margin: 18px;
+    display: flex;
+    flex-direction: column;
+
+    /* grid texture */
+    background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* ===============================
+   TOP STRIP
+================================ */
+
+.top-strip {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: var(--frame) solid var(--ink);
+    background: var(--paper);
+}
+
+.brand {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: center;
+    gap: 42px;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.top-nav span {
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.top-nav span.active {
+    opacity: 1;
+    color: #1f4cff;
+    font-weight: 700;
+}
+
+.meta {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-trigger {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ink);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s;
+    opacity: 0.6;
+}
+
+.icon-trigger:hover {
+    opacity: 1;
+}
+
+#settingsBtn:hover {
+    transform: rotate(45deg);
+}
+
+#fullscreenBtn:hover {
+    transform: scale(1.2);
+}
+
+/* ===============================
+   SECTIONS
+================================ */
+
+.section {
+    padding: 80px 72px;
+}
+
+.section+.section {
+    border-top: var(--frame) solid var(--ink);
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+.hero {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* HERO TYPOGRAPHY */
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.kicker {
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.hero-text h1 {
+    font-family: "Space Mono", monospace;
+    font-size: clamp(88px, 10vw, 160px);
+    line-height: 0.92;
+    margin: 0 0 32px;
+}
+
+.subtitle {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* TIMER */
+
+.timer-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.timer-frame {
+    border: var(--frame) solid var(--ink);
+    padding: 64px 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.time {
+    font-family: "Space Mono", monospace;
+    font-size: clamp(72px, 7vw, 120px);
+    letter-spacing: 0.1em;
+    margin-right: -0.1em;
+    /* Compensate for letter-spacing to ensure absolute center */
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    margin-right: -0.4em;
+    /* Compensate for letter-spacing to ensure absolute center */
+    color: var(--muted);
+}
+
+/* CONTROLS */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.controls button {
+    border: var(--frame) solid var(--ink);
+    background: transparent;
+    padding: 14px 10px;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    cursor: pointer;
+}
+
+.controls .primary {
+    background: var(--ink);
+    color: white;
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    opacity: 0.6;
+    animation: float 1.6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* ===============================
+   INSIGHTS — RIBBON LAYOUT
+================================ */
+
+.stats {
+    background: #ffffff;
+}
+
+.section-title {
+    display: none;
+}
+
+.stats-ribbon {
+    display: grid;
+    /* Requirement: "STREAK, TASKS, and FOCUS boxes must... Be exactly the same height and width." */
+    /* Layout: Streak(1) | Tasks(1) | Focus(1.2? No, same width) | Goal(2) | Set(1) */
+    /* Let's try 1fr for the first 3. Goal fill needs breathing room? */
+    /* User: "Align perfectly... Use identical padding... Feel like a unified data ribbon." */
+    /* Ribbon: Streak | Tasks | Focus | Goal | Set */
+    /* Proportions: 1fr 1fr 1.2fr 1.5fr 1fr */
+    /* Actually, "exactly the same width" usually implies 1fr. Let's start with 1fr for boxes 1,2,3. */
+    /* Goal box usually wider? User didn't specify Goal width, but said "ALL boxes must... Align perfectly".
+       But Reqs 1 says "STREAK, TASKS, and FOCUS boxes must Be exactly the same height and width." (Subset) 
+       Implies Goal might be different? "Feel like a unified data ribbon" implies visual consistency. */
+    grid-template-columns: 1fr 1fr 1.2fr 1.8fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    border: var(--frame) solid var(--ink);
+    height: 64px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    min-width: 0;
+    /* Flex fix */
+}
+
+.stat-box.btn {
+    cursor: pointer;
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    align-items: center;
+    transition: background 0.1s;
+    text-align: center;
+}
+
+.stat-box.btn:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.stat-box.btn:active {
+    background: var(--ink);
+    color: white;
+}
+
+/* LABELS & VALUES */
+
+.stat-box .label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    z-index: 2;
+    position: relative;
+    white-space: nowrap;
+}
+
+.stat-box strong {
+    font-family: "Space Mono", monospace;
+    font-size: 18px;
+    line-height: 1.2;
+    z-index: 2;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* GOAL BOX SPECIALS */
+
+.goal-box {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+}
+
+.goal-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: #beef00;
+    z-index: 0;
+    transition: width 0.3s linear;
+}
+
+.goal-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.goal-input-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 12px;
+}
+
+#goalInput {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    padding: 0;
+}
+
+#goalInput::placeholder {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.goal-msg {
+    font-size: 9px;
+    color: #ff0028;
+    height: 12px;
+    margin-top: 2px;
+    font-family: "Inter", sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.goal-msg.visible {
+    opacity: 1;
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* ===============================
+   TASKS SECTION
+================================ */
+
+/* ===============================
+   TASKS SECTION
+================================ */
+
+.tasks {
+    background: transparent;
+    padding-top: 64px;
+    /* Reduced breathing room */
+}
+
+.tasks-header {
+    border-bottom: none;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    display: block;
+}
+
+.tasks-header h2 {
+    margin: 0 0 8px 0;
+    /* Reduced space below header */
+    letter-spacing: 0.2em;
+    font-size: 60px;
+    /* Significantly larger */
+    font-weight: 1000;
+    font-family: "Space Mono", monospace;
+}
+
+.tasks-subheader h3 {
+    display: none;
+}
+
+.task-helper {
+    margin: 0;
+    font-size: 13px;
+    /* Enhanced readability */
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    opacity: 1;
+    /* High visibility */
+    max-width: 100%;
+}
+
+.task-helper-example {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    opacity: 0.7;
+}
+
+
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    /* Tighter list */
+    width: 100%;
+    /* Full width to match input */
+    /* Align with general input feel/eye-line */
+}
+
+.task-list li {
+    padding: 12px 0;
+    cursor: default;
+    font-size: 14px;
+    /* Flexbox for Left/Right alignment */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    /* Spacing between name and controls */
+
+    padding: 12px 0;
+    cursor: default;
+    font-size: 14px;
+    transition: all 0.2s;
+    border-bottom: none;
+    /* Removed divider */
+    font-family: "Space Mono", monospace;
+    white-space: nowrap;
+}
+
+.task-list li.completed {
+    opacity: 0.4;
+}
+
+.task-list li.completed .task-name {
+    text-decoration: line-through;
+}
+
+.task-list li.active-task {
+    background: transparent;
+    border-bottom: none;
+    /* No underline/border */
+    color: #1400c6;
+    /* Active text color */
+}
+
+.task-list li.active-task .task-name {
+    color: #1400c6;
+    font-weight: 700;
+}
+
+.task-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* Increased spacing */
+    justify-content: flex-end;
+}
+
+/* Updated Task Layout Elements */
+
+.task-name {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Space Mono", monospace;
+    cursor: pointer;
+    /* Completion toggle */
+}
+
+.timer-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-time {
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+    min-width: 48px;
+    text-align: right;
+}
+
+.task-btn {
+    border: 1px solid var(--ink);
+    background: transparent;
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    opacity: 1;
+    transition: all 0.2s;
+    white-space: nowrap;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    /* Clear padding for squares */
+}
+
+/* Square Buttons (+, -, x) */
+.icon-btn,
+.remove-btn {
+    width: 28px;
+}
+
+/* Text Buttons (ADD, REMOVE) */
+.action-btn {
+    width: auto;
+    padding: 0 12px;
+}
+
+.task-btn:hover {
+    opacity: 1;
+    background: var(--ink);
+    color: white;
+}
+
+.task-btn.remove-btn {
+    border-color: #ff0028;
+    color: #ff0028;
+    opacity: 1;
+}
+
+.task-btn.remove-btn:hover {
+    background: #ff0028;
+    color: white;
+}
+
+.current-task {
+    margin-top: 18px;
+    font-family: "Space Mono", monospace;
+    /* Match others */
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    min-height: 20px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-right: -0.05em;
+    /* Offset for centering */
+    text-transform: uppercase;
+}
+
+/* ===============================
+   TASK INPUT
+================================ */
+
+.task-input {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.task-input input {
+    flex: 1;
+    padding: 16px 18px;
+    border: var(--frame) solid var(--ink);
+    background: #ffffff;
+    /* Make input stand out on transparent bg */
+    width: 100%;
+    /* Ensure full width relative to flexing */
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+}
+
+/* Removed #setTimeBtn styles as it is deleted */
+
+.task-input input::placeholder {
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    /* Keep placeholder simple if wanted, or mono */
+}
+
+.task-input input:focus {
+    outline: none;
+    background: #ffffff;
+    box-shadow: none;
+    /* Removed shadow */
+}
+
+#addTaskBtn {
+    border: var(--frame) solid var(--ink);
+    background: transparent;
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    padding: 0 20px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+#addTaskBtn:hover {
+    background: var(--ink);
+    color: white;
+}
+
+/* ===============================
+   CONTROLS (Restored if needed)
+================================ */
+
+.controls.single {
+    grid-template-columns: 1fr;
+}
+
+/* ===============================
+   MODAL — SETTINGS
+================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--paper);
+    border: var(--frame) solid var(--ink);
+    width: fit-content;
+    min-width: 360px;
+    max-width: 90vw;
+    padding: 56px 48px 40px;
+    /* Symmetrical but breathing room for hero title */
+    transform: translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: flex-start;
+    /* Title on left */
+    align-items: center;
+    margin-bottom: 42px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-family: "Space Mono", monospace;
+    font-size: 48px;
+    line-height: 0.9;
+    font-weight: 1000;
+    letter-spacing: -0.02em;
+}
+
+.close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 8px;
+    color: var(--ink);
+    opacity: 0.4;
+    transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+    opacity: 1;
+}
+
+.settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-row label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--ink);
+    background: white;
+}
+
+.step-btn {
+    background: transparent;
+    border: none;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-family: "Space Mono", monospace;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-btn:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.stepper input {
+    width: 50px;
+    border: none;
+    border-left: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    text-align: center;
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    padding: 6px 0;
+    height: 32px;
+    appearance: textfield;
+}
+
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.settings-hint {
+    margin-top: 32px;
+    font-size: 10px;
+    text-align: center;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.bottom-credit {
+    padding: 42px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    opacity: 0.7;
+    font-family: "Inter", sans-serif;
+    border-top: var(--frame) solid var(--ink);
+    background: #ffffff;
+}
+
+/* ===============================
+   FULL SCREEN MODE
+================================ */
+
+body.fullscreen-active {
+    background: var(--paper);
+    /* Keep the paper theme */
+    overflow: hidden;
+}
+
+body.fullscreen-active .frame {
+    margin: 0;
+    border: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+body.fullscreen-active .top-strip,
+body.fullscreen-active .hero-text,
+body.fullscreen-active .scroll-indicator,
+body.fullscreen-active .stats,
+body.fullscreen-active .tasks,
+body.fullscreen-active .bottom-credit {
+    display: none !important;
+}
+
+body.fullscreen-active .hero {
+    min-height: 0;
+    height: auto;
+    width: 100%;
+    padding: 0;
+    justify-content: center;
+}
+
+body.fullscreen-active .hero-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    gap: 0;
+}
+
+body.fullscreen-active .timer-block {
+    width: 100%;
+    max-width: 600px;
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+}
+
+/* Full Screen Mode specific visibility adjustments */
+body.fullscreen-active .v-tag,
+body.fullscreen-active #settingsBtn,
+body.fullscreen-active .top-nav {
+    display: none !important;
+}
+
+body.fullscreen-active .meta {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 2000;
+}
+
+body.fullscreen-active #fullscreenBtn {
+    opacity: 0.3;
+}
+
+body.fullscreen-active #fullscreenBtn:hover {
+    opacity: 1;
+}

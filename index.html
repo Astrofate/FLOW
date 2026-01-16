@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>FLOW — Focus System</title>
+
+    <!-- Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="frame">
+
+        <!-- TOP STRIP -->
+        <header class="top-strip">
+            <div class="brand">FLOW_</div>
+
+            <nav class="top-nav">
+                <span class="active">Pomodoro</span>
+                <span>Short Break</span>
+                <span>Long Break</span>
+            </nav>
+
+            <div class="meta">
+                <span class="v-tag">Alpha V0.6 LIVE</span>
+                <button id="fullscreenBtn" class="icon-trigger" title="Full Screen">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                        </path>
+                    </svg>
+                </button>
+                <button id="settingsBtn" class="icon-trigger" title="Settings">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="section hero">
+
+            <div class="hero-grid">
+
+                <!-- TEXT -->
+                <div class="hero-text">
+                    <div class="kicker">FOCUS SYSTEM</div>
+
+                    <h1>
+                        FIND<br>
+                        YOUR<br>
+                        FLOW_
+                    </h1>
+
+                    <p class="subtitle">
+                        Turn focus into flow.<br>
+                        Turn flow into consistency.
+                    </p>
+                </div>
+
+                <!-- TIMER -->
+                <div class="timer-block">
+
+                    <div class="timer-frame">
+                        <div id="time" class="time">25:00</div>
+                        <div id="status" class="status">READY</div>
+                        <div id="currentTaskDisplay" class="current-task"></div>
+                    </div>
+
+                    <div class="controls single">
+                        <button id="startBtn" class="primary">START</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="scroll-indicator">
+                SCROLL ↓
+            </div>
+
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="section stats">
+
+            <div class="stats-ribbon">
+
+                <!-- STREAK -->
+                <div class="stat-box">
+                    <span class="label">STREAK</span>
+                    <strong id="streak">0</strong>
+                </div>
+
+                <!-- TASKS COMPLETED -->
+                <div class="stat-box">
+                    <span class="label">TASKS</span>
+                    <strong id="tasksCompleted">0</strong>
+                </div>
+
+                <!-- FOCUS TIME -->
+                <div class="stat-box">
+                    <span class="label">FOCUS</span>
+                    <strong id="focusTime">0m / 0.0h</strong>
+                </div>
+
+                <!-- TODAY GOAL -->
+                <div class="stat-box goal-box">
+                    <div id="goalFill" class="goal-fill"></div>
+                    <div class="goal-content">
+                        <span class="label">GOAL</span>
+                        <strong id="goalDisplay">0m / 2.0h</strong>
+                    </div>
+                </div>
+
+                <!-- SET GOAL BUTTON -->
+                <button id="setGoalBtn" class="stat-box btn">
+                    SET GOAL
+                </button>
+
+                <!-- GOAL INPUT (Hidden by default) -->
+                <div id="goalInputContainer" class="stat-box goal-input-box" style="display: none;">
+                    <input id="goalInput" type="text" placeholder="e.g. 2h 30m" />
+                    <span id="goalMsg" class="goal-msg"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TASKS SECTION -->
+        <section class="section tasks">
+
+            <header class="tasks-header">
+                <h2>TASKS</h2>
+                <div class="tasks-subheader">
+                    <p class="task-helper">Type a task and optionally add time like 30m or 2h to set duration</p>
+                    <p class="task-helper-example">Eg: Study Physics 30m · Revise Notes 2h · Practice MCQs 30m 1h</p>
+                </div>
+            </header>
+
+            <!-- Inline Task Input -->
+            <div class="task-input">
+                <input id="taskInput" type="text" placeholder="Write a task and press Enter…" />
+                <button id="addTaskBtn">ADD</button>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bottom-credit">
+            Made with ❤️ by Kamalesh Seethamanavalan
+        </footer>
+
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3>SETTINGS</h3>
+                <button id="closeSettings" class="close-btn">×</button>
+            </header>
+
+            <div class="settings-body">
+                <div class="setting-row">
+                    <label>POMODORO</label>
+                    <div class="stepper">
+                        <button class="step-btn" data-mode="pomodoro" data-delta="-1">−</button>
+                        <input type="number" id="pref-pomodoro" value="25" min="1" max="999">
+                        <button class="step-btn" data-mode="pomodoro" data-delta="1">+</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label>SHORT BREAK</label>
+                    <div class="stepper">
+                        <button class="step-btn" data-mode="short" data-delta="-1">−</button>
+                        <input type="number" id="pref-short" value="5" min="1" max="999">
+                        <button class="step-btn" data-mode="short" data-delta="1">+</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label>LONG BREAK</label>
+                    <div class="stepper">
+                        <button class="step-btn" data-mode="long" data-delta="-1">−</button>
+                        <input type="number" id="pref-long" value="15" min="1" max="999">
+                        <button class="step-btn" data-mode="long" data-delta="1">+</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label>DAILY GOAL</label>
+                    <div class="stepper">
+                        <button class="step-btn" data-mode="goal" data-delta="-15">−</button>
+                        <input type="number" id="pref-goal" value="120" min="1" max="1440">
+                        <button class="step-btn" data-mode="goal" data-delta="15">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="settings-hint">Changes are saved automatically</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
